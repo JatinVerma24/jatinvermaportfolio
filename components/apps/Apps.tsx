@@ -12,51 +12,48 @@ export const AboutMe = () => {
     const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
     React.useEffect(() => {
-        // Create audio instance once
-        audioRef.current = new Audio("/welcome.mp3");
         const audio = audioRef.current;
+        if (audio) {
+            audio.volume = 0.5;
 
-        // Set up event listeners
-        const handlePlay = () => setIsPlaying(true);
-        const handlePause = () => setIsPlaying(false);
-        const handleEnded = () => setIsPlaying(false);
-        const handleError = (e: Event) => {
-            console.error("Audio playback error:", e);
-            setIsPlaying(false);
-        };
+            const handlePlay = () => setIsPlaying(true);
+            const handlePause = () => setIsPlaying(false);
+            const handleEnded = () => setIsPlaying(false);
+            const handleError = (e: any) => {
+                console.error("Audio playback error:", e);
+                setIsPlaying(false);
+            };
 
-        audio.addEventListener("play", handlePlay);
-        audio.addEventListener("pause", handlePause);
-        audio.addEventListener("ended", handleEnded);
-        audio.addEventListener("error", handleError);
+            audio.addEventListener("play", handlePlay);
+            audio.addEventListener("pause", handlePause);
+            audio.addEventListener("ended", handleEnded);
+            audio.addEventListener("error", handleError);
 
-        // Attempt autoplay (may be blocked by browser)
-        audio.play().catch(e => {
-            console.log("Autoplay blocked/failed (this is normal):", e);
-        });
+            // Attempt to play on mount
+            const playPromise = audio.play();
+            if (playPromise !== undefined) {
+                playPromise.catch((e) => {
+                    console.log("Autoplay prevented:", e);
+                    // Standard browser policy may block this until interaction
+                });
+            }
 
-        // Cleanup
-        return () => {
-            audio.removeEventListener("play", handlePlay);
-            audio.removeEventListener("pause", handlePause);
-            audio.removeEventListener("ended", handleEnded);
-            audio.removeEventListener("error", handleError);
-            audio.pause();
-            audio.currentTime = 0;
-        };
+            return () => {
+                audio.removeEventListener("play", handlePlay);
+                audio.removeEventListener("pause", handlePause);
+                audio.removeEventListener("ended", handleEnded);
+                audio.removeEventListener("error", handleError);
+            };
+        }
     }, []);
 
     const playAudio = () => {
         if (audioRef.current) {
             if (isPlaying) {
-                // If playing, pause it
                 audioRef.current.pause();
-                audioRef.current.currentTime = 0;
             } else {
-                // If not playing, play it
                 audioRef.current.play().catch(e => {
-                    console.error("Audio playback error:", e);
-                    alert("Could not play audio. Please check if welcome.mp3 exists in public folder.");
+                    console.error("Manual playback failed:", e);
                 });
             }
         }
@@ -64,6 +61,7 @@ export const AboutMe = () => {
 
     return (
         <div className="p-8 text-white text-center">
+            <audio ref={audioRef} src="/welcome.mp3" />
             <h1 className="text-4xl font-bold mb-4">About Me</h1>
             <p className="text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto mb-6">
                 <span className="text-blue-400 font-bold">Aspiring Full-Stack Developer | Tech Content Creator | Podcast Host | Lifelong Learner.</span><br /><br />

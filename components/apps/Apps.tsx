@@ -8,7 +8,6 @@ import { useOS } from "@/context/OSContext";
 // For now, let's just hardcode the IDs we know exist
 
 export const AboutMe = () => {
-    const [isPlaying, setIsPlaying] = React.useState(false);
     const audioRef = React.useRef<HTMLAudioElement | null>(null);
 
     React.useEffect(() => {
@@ -16,17 +15,10 @@ export const AboutMe = () => {
         if (audio) {
             audio.volume = 0.5;
 
-            const handlePlay = () => setIsPlaying(true);
-            const handlePause = () => setIsPlaying(false);
-            const handleEnded = () => setIsPlaying(false);
             const handleError = (e: any) => {
                 console.error("Audio playback error:", e);
-                setIsPlaying(false);
             };
 
-            audio.addEventListener("play", handlePlay);
-            audio.addEventListener("pause", handlePause);
-            audio.addEventListener("ended", handleEnded);
             audio.addEventListener("error", handleError);
 
             // Attempt to play on mount
@@ -39,25 +31,12 @@ export const AboutMe = () => {
             }
 
             return () => {
-                audio.removeEventListener("play", handlePlay);
-                audio.removeEventListener("pause", handlePause);
-                audio.removeEventListener("ended", handleEnded);
                 audio.removeEventListener("error", handleError);
             };
         }
     }, []);
 
-    const playAudio = () => {
-        if (audioRef.current) {
-            if (isPlaying) {
-                audioRef.current.pause();
-            } else {
-                audioRef.current.play().catch(e => {
-                    console.error("Manual playback failed:", e);
-                });
-            }
-        }
-    };
+
 
     return (
         <div className="p-8 text-white text-center">
@@ -67,13 +46,7 @@ export const AboutMe = () => {
                 <span className="text-blue-400 font-bold">Aspiring Full-Stack Developer | Tech Content Creator | Podcast Host | Lifelong Learner.</span><br /><br />
                 Currently Pursuing B.Tech CSE at LPU. My academic journey comes first—diving deep into the core of computer science and full-stack development. I'm learning by doing, building projects that blend the front-end with the back-end using tools like HTML, CSS, JavaScript, React, Node.js, and MongoDB.
             </p>
-            <button
-                onClick={playAudio}
-                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-full transition-colors flex items-center gap-2 mx-auto disabled:opacity-50 disabled:cursor-not-allowed"
-                disabled={false}
-            >
-                {isPlaying ? "⏸️ Pause Audio" : "🔊 Play Welcome Message"}
-            </button>
+
         </div>
     );
 };

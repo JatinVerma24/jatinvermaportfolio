@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Mail, Linkedin, Github, Folder, Terminal, User, FileText } from "lucide-react";
+import { Mail, Linkedin, Github, Folder, Terminal, User, FileText, Download } from "lucide-react";
 import { useOS } from "@/context/OSContext";
 // We need to be careful with circular imports if we import apps-config here
 // Instead of importing 'apps', we can define the navigation logic or pass it down
@@ -64,7 +64,7 @@ export const AboutMe = () => {
 
     return (
         <div className="p-8 text-white text-center">
-            <h1 className="text-4xl font-bold mb-4">About Me (Updated)</h1>
+            <h1 className="text-4xl font-bold mb-4">About Me</h1>
             <p className="text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto mb-6">
                 <span className="text-blue-400 font-bold">Aspiring Full-Stack Developer | Tech Content Creator | Podcast Host | Lifelong Learner.</span><br /><br />
                 Currently Pursuing B.Tech CSE at LPU. My academic journey comes first—diving deep into the core of computer science and full-stack development. I'm learning by doing, building projects that blend the front-end with the back-end using tools like HTML, CSS, JavaScript, React, Node.js, and MongoDB.
@@ -174,159 +174,22 @@ export const Contact = () => {
 
 export const Resume = () => {
     return (
-        <div className="h-full bg-white text-black p-8 overflow-y-auto font-serif">
-            <div className="max-w-3xl mx-auto shadow-xl p-8 bg-white min-h-[1000px]">
-                {/* Header */}
-                <div className="flex justify-between items-start border-b-2 border-gray-800 pb-4 mb-6">
-                    <div>
-                        <h1 className="text-4xl font-bold text-blue-900 mb-2">Jatin Verma</h1>
-                        <p className="text-sm text-gray-600 mb-2">Verto @LPU ’27 | Founder @TechKCTS_24 | Full-Stack Web Dev | Host of “Unconcerned with Jatin” 🎙️</p>
-                        <div className="text-sm text-gray-700 space-y-1">
-                            <p><span className="font-semibold">LinkedIn:</span> <a href="https://www.linkedin.com/in/jatinverma24/" className="text-blue-700 hover:underline">/in/jatinverma24</a></p>
-                            <p><span className="font-semibold">GitHub:</span> <a href="https://github.com/JatinVerma24" className="text-blue-700 hover:underline">/JatinVerma24</a></p>
-                        </div>
-                    </div>
-                    <div className="text-right text-sm text-gray-700 space-y-1">
-                        <p className="font-semibold">Email: <a href="mailto:jv24buisness@gmail.com" className="text-blue-700">jv24buisness@gmail.com</a></p>
-                        <p className="font-semibold">Mobile: 7710429424</p>
-                    </div>
-                </div>
-
-                {/* Skills */}
-                <section className="mb-6">
-                    <h2 className="text-lg font-bold text-gray-800 border-b border-gray-300 mb-3 uppercase tracking-wider">Skills</h2>
-                    <div className="font-semibold text-gray-700">Top Skills:</div>
-                    <div>Social Media Communications, Marketing Strategy, Digital Marketing, Team Management</div>
-
-                    <div className="font-semibold text-gray-700">Languages:</div>
-                    <div>Chinese (Full Professional), English (Native or Bilingual), Hindi</div>
-
-                    <div className="font-semibold text-gray-700">Tech Stack:</div>
-                    <div>React, Node.js, MongoDB, HTML, CSS, JavaScript, Next.js</div>
-
-                    <div className="font-semibold text-gray-700">Soft Skills:</div>
-                    <div>Problem-Solving, Leadership, Communication, Adaptability</div>
-                </section>
-
-                {/* Internship */}
-                <section className="mb-6">
-                    <div className="mb-4">
-                        <div className="flex justify-between items-baseline mb-1">
-                            <h3 className="font-bold text-gray-900">Eventeye</h3>
-                            <span className="text-sm italic text-gray-600">Jan '2025 - Present</span>
-                        </div>
-                        <div className="text-sm font-semibold text-gray-700 mb-2">Marketing Intern</div>
-                        <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
-                            <li>Contribute to brand promotion, digital marketing strategies, and campaign execution.</li>
-                            <li>Create content, manage social media, and conduct market research to enhance audience engagement.</li>
-                            <li>Collaborate with the team to drive event visibility and optimize marketing performance.</li>
-                        </ul>
-                    </div>
-
-                    <div className="mb-4">
-                        <div className="flex justify-between items-baseline mb-1">
-                            <h3 className="font-bold text-gray-900">Lovely Professional University</h3>
-                            <span className="text-sm italic text-gray-600">Sep '2024 - Aug '2025</span>
-                        </div>
-                        <div className="text-sm font-semibold text-gray-700 mb-2">Social Media Coordinator (DSO)</div>
-                        <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
-                            <li>Manage and enhance the university’s digital presence by curating engaging content and strategizing campaigns.</li>
-                            <li>Manage online communities and interact with students, faculty, and stakeholders.</li>
-                            <li>Analyze social media trends and produce high-quality visuals aligning with LPU’s brand identity.</li>
-                        </ul>
-                    </div>
-
-                    <div className="mb-4">
-                        <div className="flex justify-between items-baseline mb-1">
-                            <h3 className="font-bold text-gray-900">Techkcts24</h3>
-                            <span className="text-sm italic text-gray-600">May '2020 - Present</span>
-                        </div>
-                        <div className="text-sm font-semibold text-gray-700 mb-2">Founder</div>
-                        <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
-                            <li>Self-driven tech media initiative creating engaging content for the next gen of digital users.</li>
-                            <li>Simplify complex tech trends, tools, and AI updates through Instagram Reels and YouTube Shorts.</li>
-                            <li>Building a dedicated blog and website for deep-dive tech content.</li>
-                        </ul>
-                    </div>
-                </section>
-
-                {/* Projects */}
-                <section className="mb-6">
-                    <h2 className="text-lg font-bold text-gray-800 border-b border-gray-300 mb-3 uppercase tracking-wider">Projects</h2>
-
-                    <div className="mb-4">
-                        <div className="flex justify-between items-baseline mb-1">
-                            <h3 className="font-bold text-gray-900">“Unconcerned with Jatin” 🎙️</h3>
-                            <span className="text-sm italic text-gray-600">Podcast Host</span>
-                        </div>
-                        <div className="text-sm text-blue-700 mb-1">Podcast | Content Creation</div>
-                        <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
-                            <li>Host a podcast featuring honest, unscripted conversations with real people about tech, startups, and personal growth.</li>
-                            <li>Aim to inspire action and curiosity through storytelling.</li>
-                        </ul>
-                    </div>
-
-                    <div className="mb-4">
-                        <div className="flex justify-between items-baseline mb-1">
-                            <h3 className="font-bold text-gray-900">Trip Tales - Tourism Explore Site</h3>
-                            <span className="text-sm italic text-gray-600">Sept '2025</span>
-                        </div>
-                        <div className="text-sm text-blue-700 mb-1">Django | Python NLP</div>
-                        <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
-                            <li>Developed a responsive tourism web platform that helps users explore destinations, discover events, and plan tours through a clean and intuitive UI.</li>
-                            <li>Built a Python backend with NLP for multilingual tourist queries, using real-time location and climate data to deliver personalized travel recommendations.</li>
-                            <li>Achieved 30% improvement in planning decision accuracy for pilot users.</li>
-                        </ul>
-                    </div>
-
-                    <div className="mb-4">
-                        <div className="flex justify-between items-baseline mb-1">
-                            <h3 className="font-bold text-gray-900">Real Time Land Usage Monitoring Tool</h3>
-                            <span className="text-sm italic text-gray-600">Apr '2025</span>
-                        </div>
-                        <div className="text-sm text-blue-700 mb-1">JavaScript | CNN</div>
-                        <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
-                            <li>Built a responsive food monitoring tool which tracks food intake of particular users.</li>
-                            <li>Enabled 95% accuracy about user health ratios and provides data for proper diet.</li>
-                        </ul>
-                    </div>
-                </section>
-
-                {/* Achievements */}
-                <section className="mb-6">
-                    <h2 className="text-lg font-bold text-gray-800 border-b border-gray-300 mb-3 uppercase tracking-wider">Achievements</h2>
-                    <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
-                        <li><strong>Earned 2nd Runner-Up</strong> in the Mock Drive Placement Competition conducted by CPE, showcasing strong problem-solving and interview performance.</li>
-                        <li><strong>Won 2nd Position in HACKMANTHON</strong>, a high-scale hackathon with 500+ participants, demonstrating innovation, teamwork, and technical excellence.</li>
-                        <li>Held <strong>2nd Position in Startup Pitching Competition</strong> on National Space Day.</li>
-                    </ul>
-                </section>
-
-                <section className="mb-6">
-                    <h2 className="text-lg font-bold text-gray-800 border-b border-gray-300 mb-3 uppercase tracking-wider">Certifications</h2>
-                    <ul className="list-disc ml-5 text-sm text-gray-700 space-y-1">
-                        <li><strong>MongoDB Basics for Students</strong></li>
-                    </ul>
-                </section>
-
-                {/* Education */}
-                <section className="mb-6">
-                    <h2 className="text-lg font-bold text-gray-800 border-b border-gray-300 mb-3 uppercase tracking-wider">Education</h2>
-                    <div className="mb-2">
-                        <div className="flex justify-between items-baseline">
-                            <h3 className="font-bold text-gray-900">Lovely Professional University</h3>
-                            <span className="text-sm italic text-gray-600">Aug '2023 – Aug '2027</span>
-                        </div>
-                        <div className="text-sm text-gray-700">Bachelor of Technology - BTech, Computer Engineering</div>
-                    </div>
-                    <div className="mb-2">
-                        <div className="flex justify-between items-baseline">
-                            <h3 className="font-bold text-gray-900">SD Model School, Jalandhar</h3>
-                            <span className="text-sm italic text-gray-600">ICSE</span>
-                        </div>
-                    </div>
-                </section>
-
+        <div className="h-full w-full relative bg-gray-900">
+            <iframe
+                src="https://drive.google.com/file/d/1y3EX_KTVSKSwXcqCK4_2fFlISvW-IfdM/preview"
+                className="w-full h-full border-none"
+                title="Resume"
+            />
+            <div className="absolute bottom-6 right-6">
+                <a
+                    href="https://drive.google.com/uc?export=download&id=1y3EX_KTVSKSwXcqCK4_2fFlISvW-IfdM"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-full shadow-lg flex items-center gap-2 transition-all hover:scale-105"
+                >
+                    <Download size={20} />
+                    Download Resume
+                </a>
             </div>
         </div>
     );

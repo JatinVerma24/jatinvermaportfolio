@@ -2,7 +2,7 @@
 
 import React from "react";
 import { Folder, Terminal, Mail, User, Cpu } from "lucide-react";
-import { Portfolio, Skills, Contact, Resume } from "./Apps";
+import { Portfolio, Skills, Contact, Resume, AboutMe } from "./Apps";
 
 export interface AppConfig {
     id: string;
@@ -28,14 +28,7 @@ export const apps: AppConfig[] = [
         id: "about",
         title: "About Me",
         icon: <User size={32} className="text-blue-500" />,
-        component: <div className="p-8 text-white text-center">
-            <h1 className="text-4xl font-bold mb-4">About Me</h1>
-            <p className="text-lg text-gray-300 leading-relaxed max-w-2xl mx-auto">
-                Hi, I'm <span className="text-blue-400 font-bold">Jatin Verma</span>.
-                I'm a Full Stack Developer passionate about building robust and scalable web applications.
-                I love exploring new technologies and solving complex problems.
-            </p>
-        </div>,
+        component: <AboutMe />,
     },
     {
         id: "contact",

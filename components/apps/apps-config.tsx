@@ -1,8 +1,8 @@
 "use client";
 
 import React from "react";
-import { Folder, Terminal, Mail, User, Cpu } from "lucide-react";
-import { Portfolio, Skills, Contact, Resume, AboutMe } from "./Apps";
+import { Folder, Terminal, Mail, User, Award, Briefcase, Trophy } from "lucide-react";
+import { Portfolio, Skills, Contact, Resume, AboutMe, Certifications, Internships, Events } from "./Apps";
 
 export interface AppConfig {
     id: string;
@@ -39,7 +39,27 @@ export const apps: AppConfig[] = [
     {
         id: "resume",
         title: "Resume",
-        icon: <User size={32} className="text-red-500 bg-white rounded-sm" />,
+        icon: <div className="w-full h-full bg-red-500 rounded-lg flex items-center justify-center shadow-lg"><FileText size={20} className="text-white" /></div>,
         component: <Resume />,
     },
+    {
+        id: "internships",
+        title: "Experience",
+        icon: <div className="w-full h-full bg-green-500 rounded-lg flex items-center justify-center shadow-lg"><Briefcase size={20} className="text-white" /></div>,
+        component: <Internships />,
+    },
+    {
+        id: "certs",
+        title: "Certifications",
+        icon: <div className="w-full h-full bg-orange-500 rounded-lg flex items-center justify-center shadow-lg"><Award size={20} className="text-white" /></div>,
+        component: <Certifications />,
+    },
+    {
+        id: "events",
+        title: "Events",
+        icon: <div className="w-full h-full bg-purple-500 rounded-lg flex items-center justify-center shadow-lg"><Trophy size={20} className="text-white" /></div>,
+        component: <Events />,
+    },
 ];
+
+import { FileText } from "lucide-react";

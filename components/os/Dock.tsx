@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform, MotionValue } from "framer-motion";
 import { useOS } from "@/context/OSContext";
 import { AppConfig } from "@/components/apps/apps-config";
 
@@ -11,9 +11,11 @@ interface DockProps {
 
 const Dock: React.FC<DockProps> = ({ apps }) => {
     const mouseX = useMotionValue(Infinity);
+    const { theme } = useOS();
 
     return (
-        <div className="fixed bottom-4 left-1/2 -translate-x-1/2 px-4 pb-2 pt-2 h-[75px] bg-white/20 backdrop-blur-xl border border-white/10 rounded-2xl flex items-end gap-3 z-50 shadow-2xl">
+        <div className={`fixed bottom-4 left-1/2 -translate-x-1/2 px-4 pb-2 pt-2 h-[75px] backdrop-blur-xl border border-white/10 rounded-2xl flex items-end gap-3 z-50 shadow-2xl transition-all duration-500
+            ${theme === 'dark' ? "bg-black/40" : "bg-white/20"}`}>
             {apps.map((app) => (
                 <DockIcon key={app.id} app={app} mouseX={mouseX} />
             ))}
@@ -21,7 +23,7 @@ const Dock: React.FC<DockProps> = ({ apps }) => {
     );
 };
 
-const DockIcon = ({ app, mouseX }: { app: AppConfig; mouseX: any }) => {
+const DockIcon = ({ app, mouseX }: { app: AppConfig; mouseX: MotionValue<number> }) => {
     const { openWindow, windows, minimizeWindow, restoreWindow, focusWindow } = useOS();
     const ref = React.useRef<HTMLDivElement>(null);
 

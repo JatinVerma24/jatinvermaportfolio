@@ -14,11 +14,13 @@ export interface WindowState {
 
 interface OSContextType {
   windows: WindowState[];
+  theme: 'light' | 'dark';
   openWindow: (id: string, title: string, content: React.ReactNode, icon?: React.ReactNode) => void;
   closeWindow: (id: string) => void;
   minimizeWindow: (id: string) => void;
   focusWindow: (id: string) => void;
   restoreWindow: (id: string) => void;
+  toggleTheme: () => void;
 }
 
 const OSContext = createContext<OSContextType | undefined>(undefined);
@@ -26,6 +28,29 @@ const OSContext = createContext<OSContextType | undefined>(undefined);
 export const OSProvider = ({ children }: { children: ReactNode }) => {
   const [windows, setWindows] = useState<WindowState[]>([]);
   const [maxZIndex, setMaxZIndex] = useState(10);
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
+
+  React.useEffect(() => {
+    // Check local storage or system preference on mount
+    const savedTheme = localStorage.getItem('os-theme') as 'light' | 'dark' | null;
+    if (savedTheme) {
+      setTheme(savedTheme);
+      document.documentElement.classList.toggle('dark', savedTheme === 'dark');
+    } else {
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      setTheme(prefersDark ? 'dark' : 'light');
+      document.documentElement.classList.toggle('dark', prefersDark);
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    setTheme(prev => {
+      const newTheme = prev === 'dark' ? 'light' : 'dark';
+      localStorage.setItem('os-theme', newTheme);
+      document.documentElement.classList.toggle('dark', newTheme === 'dark');
+      return newTheme;
+    });
+  };
 
   const openWindow = (id: string, title: string, content: React.ReactNode, icon?: React.ReactNode) => {
     setWindows((prev) => {
@@ -74,7 +99,7 @@ export const OSProvider = ({ children }: { children: ReactNode }) => {
 
   return (
     <OSContext.Provider
-      value={{ windows, openWindow, closeWindow, minimizeWindow, focusWindow, restoreWindow }}
+      value={{ windows, openWindow, closeWindow, minimizeWindow, focusWindow, restoreWindow, theme, toggleTheme }}
     >
       {children}
     </OSContext.Provider>

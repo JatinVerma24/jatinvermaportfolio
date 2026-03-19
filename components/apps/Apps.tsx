@@ -37,11 +37,38 @@ export const AboutMe = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="bg-white/5 p-6 rounded-xl border border-white/10">
-                    <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
+                    <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
                         <GraduationCap className="text-blue-400" /> Education
                     </h3>
-                    <p className="text-gray-300">B.Tech in Computer Science Engineering</p>
-                    <p className="text-blue-400/80 text-sm">Lovely Professional University</p>
+                    <div className="space-y-4">
+                        <div className="border-l-2 border-blue-500/30 pl-4 py-1">
+                            <h4 className="text-blue-400 font-bold">Lovely Professional University</h4>
+                            <p className="text-gray-300 text-sm">Bachelor of Technology</p>
+                            <p className="text-gray-400 text-xs italic">Computer Science and Engineering; CGPA: 6.4</p>
+                            <div className="flex justify-between mt-1 text-[10px] text-gray-500 font-medium">
+                                <span>Phagwara, Punjab</span>
+                                <span>Aug' 2023 – Present</span>
+                            </div>
+                        </div>
+                        <div className="border-l-2 border-purple-500/30 pl-4 py-1">
+                            <h4 className="text-purple-400 font-bold">BSF SR.SEC SCHOOL</h4>
+                            <p className="text-gray-300 text-sm">Intermediate (PCM)</p>
+                            <p className="text-gray-400 text-xs italic">Percentage: 70%</p>
+                            <div className="flex justify-between mt-1 text-[10px] text-gray-500 font-medium">
+                                <span>Jalandhar, punjab</span>
+                                <span>March 2020 – May 2022</span>
+                            </div>
+                        </div>
+                        <div className="border-l-2 border-green-500/30 pl-4 py-1">
+                            <h4 className="text-green-400 font-bold">Sd model school</h4>
+                            <p className="text-gray-300 text-sm">Matriculation</p>
+                            <p className="text-gray-400 text-xs italic">Percentage: 84%</p>
+                            <div className="flex justify-between mt-1 text-[10px] text-gray-500 font-medium">
+                                <span>Jalandhar, punjab</span>
+                                <span>March 2007 – May 2020</span>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <div className="bg-white/5 p-6 rounded-xl border border-white/10">
                     <h3 className="text-xl font-bold mb-3 flex items-center gap-2">
